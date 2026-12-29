@@ -451,4 +451,12 @@ const onScroll=()=>{const h=innerHeight;bar.classList.toggle('solid',scrollY>24)
 fl.classList.toggle('show',hero.getBoundingClientRect().bottom<60&&form.getBoundingClientRect().top>h*.8)};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 if('IntersectionObserver' in window&&!calm.matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e))}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in-view'))})();
+</script><script>
+/* сайт сам перевіряє, чи опубліковано новішу версію (ярлик на головному екрані тримає стару) */
+(function(){if(!/^https?:$/.test(location.protocol)||/claude/.test(location.hostname))return;
+const mine=Date.parse(document.lastModified);
+function check(){if(document.hidden||document.querySelector('dialog[open]'))return;
+fetch(location.pathname+'?c='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{const t=Date.parse(r.headers.get('last-modified'));
+if(!r.ok||!(t-mine>5000)||location.search==='?v='+t)return;location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
+check();document.addEventListener('visibilitychange',check);addEventListener('pageshow',e=>{if(e.persisted)check()})})();
 </script></body></html>
