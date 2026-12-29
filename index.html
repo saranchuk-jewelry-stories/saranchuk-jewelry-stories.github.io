@@ -225,14 +225,15 @@ header.hero{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 #about .est::before,#about .est::after{content:"";width:38px;height:1px;background:#6e6c69}
 #about .say{font:400 16.5px/1.5 var(--sans);color:var(--ink);margin:0 auto;max-width:300px;text-wrap:balance}
 </style></head><body>
-<div id="intro" hidden><video src="img/intro2.mp4" muted playsinline preload="auto"></video></div>
+<div id="intro" hidden><video src="img/intro2.mp4" poster="img/intro2_p.webp" muted playsinline preload="auto"></video></div>
 <script>
 (function(){const o=document.getElementById('intro'),v=o.firstElementChild;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash){o.remove();return}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&!/^#(stories|ideas|how|idea|faq|about)?$/.test(location.hash))){o.remove();return}
 o.hidden=false;v.muted=true;
 const end=()=>{o.classList.add('off');setTimeout(()=>o.remove(),700)};
 v.addEventListener('ended',end);v.addEventListener('error',end);o.addEventListener('click',end);
-v.play().catch(end);setTimeout(end,6500);})();
+/* якщо телефон не дає запустити відео (економія заряду) — показуємо кадр заставки */
+v.play().catch(()=>setTimeout(end,2200));setTimeout(end,6500);})();
 </script>
 <div id="bar">
 <button type="button" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
