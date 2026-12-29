@@ -215,17 +215,15 @@ header.hero{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 #cats button{background:none;border:0;color:var(--mut);font:400 13px var(--sans);min-height:44px;cursor:pointer}#cats button[aria-pressed=true]{color:var(--acc)}
 @media(min-width:720px){#stage{width:min(100%,860px);align-self:center;margin-left:0;margin-right:0}}
 @media(prefers-reduced-motion:reduce){#stage img,#stage img.on{transform:none;transition:none}}
-/* біографія */
-#about{padding-top:0;text-align:center}#about .wrap{max-width:560px}
-#about .photo{display:block;width:100%;height:auto;margin:0 auto;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 60%,transparent)}
-@media(max-width:599px){#about .photo{width:100vw;max-width:none;margin-left:calc(50% - 50vw)}}
-#about .txt{position:relative;margin-top:-56px}
-#about h2{font:300 clamp(38px,11.5vw,58px)/1.08 var(--serif);margin:0 0 18px;letter-spacing:.01em}
-#about .est{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 22px;font:400 12px var(--sans);letter-spacing:.34em;color:#cfccc6}
-#about .est::before,#about .est::after{content:"";width:52px;height:1px;background:linear-gradient(90deg,#0000,#c9c9c9)}
-#about .est::after{transform:scaleX(-1)}
-#about .role{color:var(--mut);font-size:15px;margin:0 0 20px}
-#about .say{font:300 23px/1.55 var(--serif);color:var(--ink);margin:0 auto;max-width:420px}
+/* біографія: за макетом «підпис під портретом» */
+#about{padding:0 0 56px;text-align:center}#about .wrap{max-width:520px;padding-left:18px;padding-right:18px}
+#about .photo{display:block;width:100%;height:auto;margin:0 auto;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 68%,transparent)}
+#about .txt{position:relative;margin-top:-14px}
+#about h2{font:400 clamp(26px,8.2vw,42px)/1.15 var(--serif);white-space:nowrap;margin:0 0 12px}
+#about .role{color:var(--mut);font:400 clamp(11.5px,3.6vw,15px)/1.5 var(--sans);margin:0 0 24px}
+#about .est{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 0 30px;font:400 11.5px var(--sans);letter-spacing:.34em;color:#bdbab4}
+#about .est::before,#about .est::after{content:"";width:38px;height:1px;background:#6e6c69}
+#about .say{font:400 16.5px/1.5 var(--sans);color:var(--ink);margin:0 auto;max-width:300px;text-wrap:balance}
 </style></head><body>
 <div id="intro" hidden><video src="img/intro2.mp4" muted playsinline preload="auto"></video></div>
 <script>
@@ -270,7 +268,7 @@ v.play().catch(end);setTimeout(end,6500);})();
 <div class="arrows" hidden><button type="button" id="prev" aria-label="←">←</button><button type="button" id="next" aria-label="→">→</button></div>
 <p class="note">Ціни орієнтовні. Остаточна вартість залежить від ціни металу та обраних деталей — уточнюйте при замовленні.</p></div></section>
 
-<section id="about"><div class="wrap rv"><img class="photo" src="img/master.webp" alt="Володимир Саранчук" loading="lazy" width="1000" height="1500"><div class="txt"><h2>Володимир Саранчук</h2><p class="est">EST. 2010</p><p class="role">Ювелір. Засновник Saranchuk Jewelry Stories.</p><p class="say">Я створюю речі, за якими стоять люди, спогади та особисті історії.</p></div></div></section>
+<section id="about"><div class="wrap rv"><img class="photo" src="img/master.webp" alt="Володимир Саранчук" loading="lazy" width="1000" height="1500"><div class="txt"><h2>Володимир Саранчук</h2><p class="role">Ювелір. Засновник Saranchuk Jewelry Stories.</p><p class="est">EST. 2010</p><p class="say">Я створюю речі, за якими стоять люди, спогади та особисті історії.</p></div></div></section>
 
 <section id="ideas"><div class="wrap"><h2>Колекція ідей</h2><p class="lead">Це авторські концепти: кожен може стати основою персонального замовлення.</p><div id="concepts"></div>
 <p class="lead" style="margin-bottom:0">Келихи · склянки для віскі · чарки · портсигари · скриньки · прикраси · колекційні предмети</p></div></section>
