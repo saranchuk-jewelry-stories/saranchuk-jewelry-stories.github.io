@@ -218,6 +218,11 @@ header.hero{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 /* біографія: за макетом «підпис під портретом» */
 #about{padding:0 0 56px;text-align:center}#about .wrap{max-width:520px;padding-left:18px;padding-right:18px}
 #about .photo{display:block;width:100%;height:auto;margin:0 auto;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 68%,transparent)}
+/* фото в біографії змінюються; нове фото додається ще одним img у .slides */
+#about .slides{display:grid}
+#about .slides .photo{grid-area:1/1;opacity:0;transition:opacity 1.6s ease}
+#about .slides .photo.on,#about .slides:not(.go) .photo:first-child{opacity:1}
+#about .photo.p2{-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 82%,transparent)}
 #about .txt{position:relative;margin-top:-14px}
 #about h2{font:400 clamp(26px,8.2vw,42px)/1.15 var(--serif);white-space:nowrap;margin:0 0 12px}
 #about .role{color:var(--mut);font:400 clamp(11.5px,3.6vw,15px)/1.5 var(--sans);margin:0 0 24px}
@@ -269,7 +274,7 @@ v.play().catch(()=>setTimeout(end,2200));setTimeout(end,6500);})();
 <div class="arrows" hidden><button type="button" id="prev" aria-label="←">←</button><button type="button" id="next" aria-label="→">→</button></div>
 <p class="note">Ціни орієнтовні. Остаточна вартість залежить від ціни металу та обраних деталей — уточнюйте при замовленні.</p></div></section>
 
-<section id="about"><div class="wrap rv"><img class="photo" src="img/master.webp" alt="Володимир Саранчук" loading="lazy" width="1000" height="1500"><div class="txt"><h2>Володимир Саранчук</h2><p class="role">Ювелір. Засновник Saranchuk Jewelry Stories.</p><p class="est">EST. 2010</p><p class="say">Я створюю речі, за якими стоять люди, спогади та особисті історії.</p></div></div></section>
+<section id="about"><div class="wrap rv"><div class="slides"><img class="photo" src="img/master.webp" alt="Володимир Саранчук" loading="lazy" width="1000" height="1500"><img class="photo p2" src="img/bio2.webp" alt="" loading="lazy" width="1000" height="1500"></div><div class="txt"><h2>Володимир Саранчук</h2><p class="role">Ювелір. Засновник Saranchuk Jewelry Stories.</p><p class="est">EST. 2010</p><p class="say">Я створюю речі, за якими стоять люди, спогади та особисті історії.</p></div></div></section>
 
 <section id="ideas"><div class="wrap"><h2>Колекція ідей</h2><p class="lead">Це авторські концепти: кожен може стати основою персонального замовлення.</p><div id="concepts"></div>
 <p class="lead" style="margin-bottom:0">Келихи · склянки для віскі · чарки · портсигари · скриньки · прикраси · колекційні предмети</p></div></section>
@@ -476,4 +481,10 @@ function check(){if(document.hidden||document.querySelector('dialog[open]'))retu
 fetch(location.pathname+'?c='+Date.now(),{method:'HEAD',cache:'no-store'}).then(r=>{const t=Date.parse(r.headers.get('last-modified'));
 if(!r.ok||!(t-mine>5000)||location.search==='?v='+t)return;location.replace(location.pathname+'?v='+t+location.hash)}).catch(()=>{})}
 check();document.addEventListener('visibilitychange',check);addEventListener('pageshow',e=>{if(e.persisted)check()})})();
-</script></body></html>
+</script><script>
+(()=>{const b=document.querySelector('#about .slides');if(!b)return;const p=b.querySelectorAll('.photo');if(p.length<2)return;
+let i=0,see=false;p[0].classList.add('on');b.classList.add('go');
+new IntersectionObserver(e=>see=e[0].isIntersecting,{threshold:.25}).observe(b);
+setInterval(()=>{if(!see||document.hidden)return;p[i].classList.remove('on');i=(i+1)%p.length;p[i].loading='eager';p[i].classList.add('on')},5000)})();
+</script>
+</body></html>
